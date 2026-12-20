@@ -15,18 +15,20 @@
 </head>
 <body>
   <h1>ParallelWeather プライバシーポリシー</h1>
-  <p class="meta">制定日: 2026年8月26日</p>
+  <p class="meta">制定日: 2026年8月26日 ／ 最終更新: 2026年12月21日</p>
   <p>NIKUKOPPUN LAB（以下「運営者」）は、Androidアプリ「ParallelWeather」における利用者情報の取扱いを以下のとおり定めます。</p>
 
   <h2>1. 取得・送信する情報</h2>
-  <p>本アプリはアカウント登録を必要とせず、氏名、メールアドレス、電話番号などを運営者のサーバーへ送信しません。天気予報を取得するため、利用者が選択した地点の緯度・経度をOpen-Meteoへ送信します。カスタム地域を検索した場合は、入力した検索語を国土地理院の検索サービスへ送信し、検索結果の座標を端末内に保存します。市区町村データの取得には国土地理院、気象情報の取得には気象庁の公開サービスへ通信します。</p>
+  <p>本アプリはアカウント登録を必要とせず、氏名、メールアドレス、電話番号などを運営者のサーバーへ送信しません。天気機能はGPSから現在地を自動取得せず、利用者が選んだ地点の天気を表示します。新方式では、選択地点の緯度・経度を小数第3位に丸め、Cloudflare Workers上の運営者の予報サーバーへ送信します。予報サーバーは座標を小数第2位に丸めてVisual Crossing Weatherへ送信します。従来版は選択地点の座標をOpen-Meteoへ直接送信します。カスタム地域を検索した場合は、入力した検索語を国土地理院の検索サービスへ送信し、検索結果の座標を端末内に保存します。市区町村データの取得には国土地理院、気象情報の取得には気象庁の公開サービスへ通信します。</p>
+
+  <p>新方式では、Google Playで配信されたアプリなどの確認にGoogle Play Integrityを利用します。アプリは確認用トークンを予報サーバーに送り、予報サーバーはGoogleに照会します。予報サーバーはアクセス集中や不正利用を抑えるため、接続元IPアドレスを通信制限に利用します。</p>
 
   <h2>2. 広告</h2>
   <p>本アプリはGoogle AdMobを利用します。Google Mobile Ads SDKは広告配信、分析、不正防止のため、IPアドレス（おおよその地域の推定に使われる場合があります）、アプリ内での操作、診断情報、広告ID・App Set IDなどの端末識別子を自動的に収集し、Googleと共有する場合があります。対象地域では、広告を要求する前にGoogle User Messaging Platformによる同意画面を表示し、設定画面から選択を変更できます。</p>
   <p>詳細は<a href="https://policies.google.com/privacy">Googleプライバシーポリシー</a>および<a href="https://developers.google.com/admob/flutter/privacy/play-data-disclosure">Google Mobile Ads SDKのデータ開示</a>をご確認ください。</p>
 
-  <h2>3. 端末内に保存する情報</h2>
-  <p>表示地域、テーマ、市区町村データ、代表座標、取得済み天気予報を端末内に保存します。これらはアプリの設定操作、Androidの「ストレージを消去」、またはアンインストールにより削除できます。運営者のサーバーには保存しません。</p>
+  <h2>3. 端末内および予報サーバーに保存する情報</h2>
+  <p>表示地域、テーマ、市区町村データ、代表座標、取得済み天気予報を端末内に保存します。これらはアプリの設定操作、Androidの「ストレージを消去」、またはアンインストールにより削除できます。新方式の予報サーバーでは、小数第2位に丸めた地点の座標と予報データを、同じ地点の予報を再利用するために一時保存します。予報キャッシュにIPアドレスやPlay Integrityの確認用トークンを含めません。取得から6時間を超えたキャッシュは提供せず、期限後に自動削除します。</p>
 
   <h2>4. 利用目的</h2>
   <ul>
@@ -38,7 +40,10 @@
 
   <h2>5. 外部サービス</h2>
   <ul>
-    <li><a href="https://open-meteo.com/">Open-Meteo</a></li>
+    <li><a href="https://www.visualcrossing.com/">Visual Crossing Weather</a>（新方式の予報）</li>
+    <li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Workers</a>（予報中継）</li>
+    <li><a href="https://developer.android.com/google/play/integrity/overview">Google Play Integrity</a>（アプリの確認）</li>
+    <li><a href="https://open-meteo.com/">Open-Meteo</a>（従来版の予報）</li>
     <li><a href="https://www.jma.go.jp/">気象庁</a></li>
     <li><a href="https://www.gsi.go.jp/">国土地理院</a></li>
     <li><a href="https://admob.google.com/">Google AdMob</a></li>
